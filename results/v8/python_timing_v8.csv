@@ -1,0 +1,6 @@
+controller,calls,median_us,p99_us,overshoot_Nm,setup
+DCVR,1200,5.82,14.36,35.5163980415943,"3 kHz, 8000 r/min, seed 231, step 88->220 N m, perf_counter_ns around control(), first 200 calls dropped, Python 3.13 x86-64; O-inf set at 8000 r/min with 2432 rows; MPC Np=4 lam=1.0"
+One-step,1200,9.03,21.32,3.581333587243165,"3 kHz, 8000 r/min, seed 231, step 88->220 N m, perf_counter_ns around control(), first 200 calls dropped, Python 3.13 x86-64; O-inf set at 8000 r/min with 2432 rows; MPC Np=4 lam=1.0"
+Proposed,1200,53.49,84.59,3.5813335872442167,"3 kHz, 8000 r/min, seed 231, step 88->220 N m, perf_counter_ns around control(), first 200 calls dropped, Python 3.13 x86-64; O-inf set at 8000 r/min with 2432 rows; MPC Np=4 lam=1.0"
+O-inf governor,1200,42.09,67.41,3.5572648620225777,"3 kHz, 8000 r/min, seed 231, step 88->220 N m, perf_counter_ns around control(), first 200 calls dropped, Python 3.13 x86-64; O-inf set at 8000 r/min with 2432 rows; MPC Np=4 lam=1.0"
+Constrained MPC,1200,44.31,83.26,3.629861009580395,"3 kHz, 8000 r/min, seed 231, step 88->220 N m, perf_counter_ns around control(), first 200 calls dropped, Python 3.13 x86-64; O-inf set at 8000 r/min with 2432 rows; MPC Np=4 lam=1.0"

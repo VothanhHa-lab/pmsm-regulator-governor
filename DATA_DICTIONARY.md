@@ -61,6 +61,16 @@ Seeds: 1–3 for development and tuning, 231–240 for the step tests, 231–233
 | `design_study_v8.csv` | Design study of V_g and k_z at 8000 and 1500 r/min (`tag`: `VgA/B/C` = V_g 0.97/1.0/1.1 V_b; `KzA/B/C` = k_z 0.15/0.25/0.5 at 1500 r/min; `HKzA/B/C` = k_z 0.15/0.25/0.5 governed at 8000 r/min); columns `over`, `t90`, `ipk_avg`, `hold`, `div` as above |
 | `macros_extra.csv` | Single values quoted in the text (`macro`, `value`, `note` with unit and source). The note of `UvOne` still says the back-off is not used; since the re-run of the tightened governor it is |
 
+## `python_timing_v8.csv` — host execution time (Table 9)
+
+| Column | Meaning | Unit |
+|---|---|---|
+| `controller` | Controller timed | – |
+| `calls` | Calls of `control()` in the run (the first 200 are excluded from the statistics) | count |
+| `median_us`, `p99_us` | Median and 99th percentile of the time per call | µs |
+| `overshoot_Nm` | Torque overshoot of the timed run (check against `v8_steps.csv`) | N·m |
+| `setup` | Test conditions (written by hand; the script writes `oinf_rows` instead) | – |
+
 ## Aggregated tables
 
 | File | Content |

@@ -23,6 +23,7 @@ The stored results were produced with the **v8 reference model**: one-update com
 | `code/v8_vehicle.py` | Vehicle scenarios of Table 7 |
 | `code/v8_tight_rerun.py` | Re-run of the tightened governor with the measured back-off (0.91 V, 4.53 A) |
 | `code/make_tables_v8.py` | Regenerates Tables 4–7 from the stored raw results (seconds) |
+| `code/timing_v8.py` | Host execution time per update of each controller (Table 9) |
 | `code/theory_check.py` | Numerical checks of Lemma 1, the tail index N* and Theorem 1 (functions; see below) |
 | `code/robust_check.py` | Numerical check of Lemma 2, Corollary 1 and Theorem 2 (robust extension) on the reduced averaged model |
 | `code/eval_main.py` | Earlier grid driver (v7 timing study); not used for the reported numbers |
@@ -78,6 +79,14 @@ Notes:
 - Check of determinism: re-running seed 231 at 8000 r/min, 3 kHz gives exactly the stored values (DCVR: overshoot 35.5164 N·m, t90 1.3205 ms, peak 877.3612 A; proposed governor: 3.5813 N·m, 2.6154 ms, 775.0213 A).
 - `theory_check.py` contains the functions `tail_index`, `nominal_step` and `random_steps`; it has no command-line entry. Each row of `random_steps` is (max |v|/V_b, max |i|/I_g, reference reached, number of scaled updates). Example: `python3 -c "import params as P, theory_check as tc; print(tc.random_steps(P.motor_at(3000), n_runs=5))"` from `code/`.
 - `robust_check.py` is self-contained (numpy only): `python3 robust_check.py`.
+
+## Execution time (Table 9)
+
+```bash
+python3 code/timing_v8.py                # writes results/v8/python_timing_v8.csv (about 1 min)
+```
+
+The script times `control()` of DCVR, the one-step governor, the proposed governor, the O∞ governor and the constrained MPC with `time.perf_counter_ns` during one step run (3 kHz, 8000 r/min, seed 231, 88→220 N·m), drops the first 200 of 1200 calls and reports the median and 99th percentile in µs. The times are host-dependent: a re-run on another x86-64 Linux machine gave medians 5.4, 8.2, 45.0, 35.6 and 35.0 µs against the stored 5.8, 9.0, 53.5, 42.1 and 44.3 µs; the overshoot column, a check that the timed run is the reported one, was identical. The stored file has a `setup` column with the test conditions where the script writes `oinf_rows` (2432 rows of the O∞ set at 8000 r/min).
 
 ## Figures
 
