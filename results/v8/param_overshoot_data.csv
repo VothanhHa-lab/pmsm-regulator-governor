@@ -1,0 +1,81 @@
+speed_rpm,parameter,deviation_pct,case,controller,overshoot_Nm,steady_torque_error_pct
+6000,Stator resistance,0,Nominal,Proposed,3.143,0.424
+6000,Stator resistance,50,Rs+50%,Proposed,2.419,1.745
+6000,Stator resistance,0,Nominal,DCVR,48.863,0.423
+6000,Stator resistance,50,Rs+50%,DCVR,45.64,1.75
+6000,Stator resistance,0,Nominal,O-inf governor,3.144,0.424
+6000,Stator resistance,50,Rs+50%,O-inf governor,2.398,1.746
+6000,Stator resistance,0,Nominal,Constrained MPC,4.352,2.389
+6000,Stator resistance,50,Rs+50%,Constrained MPC,3.573,4.79
+6000,Inductances,-30,L-30%,Proposed,7.532,6.641
+6000,Inductances,-20,L-20%,Proposed,5.092,4.558
+6000,Inductances,0,Nominal,Proposed,3.143,0.424
+6000,Inductances,20,L+20%,Proposed,1.071,7.783
+6000,Inductances,-30,L-30%,DCVR,51.007,6.64
+6000,Inductances,-20,L-20%,DCVR,51.604,4.558
+6000,Inductances,0,Nominal,DCVR,48.863,0.423
+6000,Inductances,20,L+20%,DCVR,40.997,7.782
+6000,Inductances,-30,L-30%,O-inf governor,7.154,6.641
+6000,Inductances,-20,L-20%,O-inf governor,5.078,4.558
+6000,Inductances,0,Nominal,O-inf governor,3.144,0.424
+6000,Inductances,20,L+20%,O-inf governor,1.072,7.783
+6000,Inductances,-30,L-30%,Constrained MPC,1.893,11.033
+6000,Inductances,-20,L-20%,Constrained MPC,1.653,3.233
+6000,Inductances,0,Nominal,Constrained MPC,4.352,2.389
+6000,Inductances,20,L+20%,Constrained MPC,1.587,4.438
+6000,PM flux linkage,-15,psi-15%,Proposed,1.282,12.155
+6000,PM flux linkage,-10,psi-10%,Proposed,1.383,8.235
+6000,PM flux linkage,0,Nominal,Proposed,3.143,0.424
+6000,PM flux linkage,5,psi+5%,Proposed,32.557,8.503
+6000,PM flux linkage,-15,psi-15%,DCVR,4.877,12.155
+6000,PM flux linkage,-10,psi-10%,DCVR,14.458,8.235
+6000,PM flux linkage,0,Nominal,DCVR,48.863,0.423
+6000,PM flux linkage,5,psi+5%,DCVR,52.303,8.447
+6000,PM flux linkage,-15,psi-15%,O-inf governor,1.267,12.155
+6000,PM flux linkage,-10,psi-10%,O-inf governor,1.369,8.235
+6000,PM flux linkage,0,Nominal,O-inf governor,3.144,0.424
+6000,PM flux linkage,5,psi+5%,O-inf governor,1.556,58.26
+6000,PM flux linkage,-15,psi-15%,Constrained MPC,1.579,12.111
+6000,PM flux linkage,-10,psi-10%,Constrained MPC,1.488,7.341
+6000,PM flux linkage,0,Nominal,Constrained MPC,4.352,2.389
+6000,PM flux linkage,5,psi+5%,Constrained MPC,4.642,6.781
+8000,Stator resistance,0,Nominal,Proposed,3.681,0.651
+8000,Stator resistance,50,Rs+50%,Proposed,2.439,0.572
+8000,Stator resistance,0,Nominal,DCVR,35.68,0.652
+8000,Stator resistance,50,Rs+50%,DCVR,33.134,0.572
+8000,Stator resistance,0,Nominal,O-inf governor,3.657,0.651
+8000,Stator resistance,50,Rs+50%,O-inf governor,2.439,0.572
+8000,Stator resistance,0,Nominal,Constrained MPC,3.556,2.731
+8000,Stator resistance,50,Rs+50%,Constrained MPC,3.557,7.17
+8000,Inductances,-30,L-30%,Proposed,2.228,16.533
+8000,Inductances,-20,L-20%,Proposed,2.785,5.234
+8000,Inductances,0,Nominal,Proposed,3.681,0.651
+8000,Inductances,20,L+20%,Proposed,2.969,6.027
+8000,Inductances,-30,L-30%,DCVR,2.228,16.533
+8000,Inductances,-20,L-20%,DCVR,3.068,5.234
+8000,Inductances,0,Nominal,DCVR,35.68,0.652
+8000,Inductances,20,L+20%,DCVR,19.533,6.027
+8000,Inductances,-30,L-30%,O-inf governor,2.061,63.862
+8000,Inductances,-20,L-20%,O-inf governor,2.081,62.381
+8000,Inductances,0,Nominal,O-inf governor,3.657,0.651
+8000,Inductances,20,L+20%,O-inf governor,2.267,7.321
+8000,Inductances,-30,L-30%,Constrained MPC,10.771,72.781
+8000,Inductances,-20,L-20%,Constrained MPC,1.7,31.335
+8000,Inductances,0,Nominal,Constrained MPC,3.556,2.731
+8000,Inductances,20,L+20%,Constrained MPC,4.06,19.948
+8000,PM flux linkage,-15,psi-15%,Proposed,2.025,10.834
+8000,PM flux linkage,-10,psi-10%,Proposed,2.172,7.544
+8000,PM flux linkage,0,Nominal,Proposed,3.681,0.651
+8000,PM flux linkage,5,psi+5%,Proposed,2.739,4.179
+8000,PM flux linkage,-15,psi-15%,DCVR,2.025,10.834
+8000,PM flux linkage,-10,psi-10%,DCVR,6.361,7.544
+8000,PM flux linkage,0,Nominal,DCVR,35.68,0.652
+8000,PM flux linkage,5,psi+5%,DCVR,19.275,4.178
+8000,PM flux linkage,-15,psi-15%,O-inf governor,1.899,34.326
+8000,PM flux linkage,-10,psi-10%,O-inf governor,2.264,16.242
+8000,PM flux linkage,0,Nominal,O-inf governor,3.657,0.651
+8000,PM flux linkage,5,psi+5%,O-inf governor,2.243,58.876
+8000,PM flux linkage,-15,psi-15%,Constrained MPC,6.751,13.175
+8000,PM flux linkage,-10,psi-10%,Constrained MPC,7.288,3.972
+8000,PM flux linkage,0,Nominal,Constrained MPC,3.556,2.731
+8000,PM flux linkage,5,psi+5%,Constrained MPC,1.804,10.633
