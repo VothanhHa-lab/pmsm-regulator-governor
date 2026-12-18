@@ -1,73 +1,75 @@
-# Data dictionary
+# Data dictionary (results/v8)
 
-All quantities are from simulation. Units are SI unless stated. Each row is one run; failed and divergent runs are kept.
+All quantities are from simulation with the v8 reference model (one-update computation delay, physical dead time, 3 kHz unless stated). Units are SI unless stated. Each row of a raw file is one run; divergent runs are kept (`div` = 1).
 
-## `code/results/final7/step.csv` — torque-step tests (seeds 231–240)
+Seeds: 1–3 for development and tuning, 231–240 for the step tests, 231–233 for the vehicle scenarios (V1: 231–232).
+
+## `v8_steps.csv` — torque-step tests (Tables 4–6), 5410 runs
 
 | Column | Meaning | Unit |
 |---|---|---|
-| `group` | Test group: `Main` (speed × switching-frequency grid), `Between` (speeds between grid points), `Size` (other step sizes), `Rob` (plant parameter changed) | – |
-| `name` | Controller and switching frequency, e.g. `DCVR 3` = unmodified regulator at 3 kHz, `NS 3` = proposed N-step governor, `RNS` = tightened governor, `Hanus` = conditioning anti-windup, `Dprio` = d-axis-priority anti-windup, `Reg` = one-step governor (Proposition 1, voltage limit only), `MPC` = constrained MPC, `OInf` = O∞ governor, `Sched` = speed-scheduled ramp, `Slew120`/`Slew400` = fixed ramps (A/ms), `CVPI` = complex-vector PI | – |
+| `name` | Controller: `DCVR` (unmodified regulator), `Proposed` (N-step governor), `One-step` (Proposition 1, one-step governor), `Tightened` (back-off 0.91 V / 4.53 A, measured), `Tightened (v7 back-off)` (8.2 V / 24 A), `Conditioning AW`, `d-priority AW`, `Ramp 120 kA/s`, `Ramp 400 kA/s`, `Scheduled ramp`, `O-inf governor`, `CVPI` (complex-vector PI), `Constrained MPC` | – |
+| `f` | PWM frequency | kHz |
 | `n` | Motor speed, held constant | r/min |
-| `up` | `True` for a step up, `False` for a step down | – |
-| `Ta`, `Tb` | Torque demand before and after the step at t = 0.1 s | N·m |
-| `cs` | Plant case: `Nominal`, `Rs+50%`, `Ld,Lq±20%`, `Ld,Lq-30%`, `Lq-20%`, `psi-10%`, `psi-15%`, `psi+5%`, `Hot` (ψ_f −10 %, R_s +40 %), `Sat3000`/`Sat1500`/`Sat800` (saturation with I_s in A), `Vdc-15%` | – |
 | `seed` | Random seed (initial rotor angle, measurement noise) | – |
-| `div` | 1 if the run diverged or did not settle (Tss is NaN) | – |
-| `t90` | Torque rise time from the step to 90 % of the change | ms |
-| `over` | Torque overshoot beyond the final value | N·m |
+| `cfg` | Model configuration (`v8`) | – |
+| `tag` | Test group: `T4` (Table 4, 3 kHz), `T4f` (Table 4, 2 and 5 kHz, DCVR and Proposed), `T5` (Table 5), `T6` (Table 6) | – |
+| `case` | Plant case: `Nominal`, `Rs+50%`, `L+20%`, `L-20%`, `L-30%` (L_d and L_q), `Lq-20%`, `psi-10%`, `psi-15%`, `psi+5%`, `Hot` (ψ_f −10 %, R_s +40 %), `Vdc-15%`, `Sat3000`/`Sat1500`/`Sat800` (magnetic saturation with I_s in A). The controllers always use the nominal model | – |
+| `Ta`, `Tb` | Torque demand before and after the step at t = 0.1 s (`Tb > Ta`: up step) | N·m |
+| `Tb_eff` | Torque the reference generator can deliver for `Tb` at this speed and DC voltage | N·m |
+| `delay` | Computation delay in updates (1 for all v8 runs) | – |
+| `dtref` | Dead-time error reference (`pwm`: physical, V_dc·t_d/T_pwm) | – |
+| `idr_end`, `iqr_end` | Final d- and q-axis current demand | A |
+| `div` | 1 if the run diverged (current magnitude above 5000 A or a numerical error); metrics are then empty | – |
+| `t90` | Rise time from the step to 90 % of the torque change, torque filtered by a 1 ms centred moving average | ms |
+| `over` | Overshoot of the filtered torque beyond the steady value after the step | N·m |
 | `ipk` | Peak sampled current magnitude after the step | A |
 | `ipk_avg` | Peak of the current magnitude averaged over one PWM period | A |
-| `Tss` | Final torque (mean over the last part of the run) | N·m |
-| `Tstd` | Standard deviation of torque over the last part of the run (ripple) | N·m |
-| `Terr` | Steady torque error relative to the model torque of the final reference | % |
+| `Tss` | Mean torque over 0.17–0.199 s | N·m |
+| `T0` | Mean torque over 0.08–0.099 s (before the step) | N·m |
+| `Tstd` | Standard deviation of torque over 0.17–0.199 s (ripple) | N·m |
+| `Terr` | abs(Tss − model torque of the final demand) / model torque | % |
 | `fsw` | Mean device switching frequency | kHz |
-| `hold` | Updates at which the constraint was already violated at α = 0 (governor holds the reference) | count |
+| `hold` | Updates at which a constraint was already violated at α = 0 (the governor holds the reference) | count |
 | `stall` | Updates with α = 0 | count |
-| `infeas` | Updates at which the MPC found no feasible voltage vector | count |
-| `rows` | Rows of the O∞ set used at the last update | count |
+| `scaled` | Updates at which the regulator output exceeded 1.1 V_b and was scaled | count |
+| `rows` | Rows of the O∞ set used at the last update (O∞ governor only) | count |
 
-`step_before_vdcfix.csv` and `paired_before_vdcfix.csv` keep the results obtained before the reference generator was switched to the measured DC voltage (see `rerun_vdc_log.txt`); they are not used in the paper.
+## `v8_vehicle_final.csv` — vehicle scenarios (Table 7)
 
-## `code/results/final7/paired.csv` — paired differences over seeds
-
-`group, n, Ta, cs, f` identify the test (f = switching frequency, kHz); `base` is the comparison controller; `metric` is one of `over, t90, ipk, ipk_avg`; `diff` is the mean of (proposed − base) over seeds and `lo`, `hi` its 95 % confidence interval.
-
-## `code/results/final7/trace.csv` — time traces for figures
-
-`name, n` as above; `t` time (s); `Te` torque (N·m); `id, iq` currents (A); `idr, iqr` references after the governor (A); `alpha` governor step fraction (–); `vmag` regulator voltage magnitude (V).
-
-## `code/results/vehicle7/vehicle.csv` — vehicle scenarios (seeds 231–233; V1: 231–232)
+`v8_vehicle.csv` and `v8_vehicle_V3.csv` are the outputs of the first vehicle run (V3 there applied the full torque at t = 0, outside the evaluation window, and was re-run); `v8_vehicle_final.csv` is the file used for Table 7 and contains the `Tightened` rows of the measured back-off.
 
 | Column | Meaning | Unit |
 |---|---|---|
-| `sc` | Scenario: `V1` urban (ECE-15 part 3), `V2` uphill overtaking (5 % grade, 100→130 km/h), `V3` wet road (μ 0.6, patch 0.25 at 1.0–1.3 s) | – |
-| `name`, `seed`, `div`, `fsw`, `ipk_avg` | As in `step.csv` | – |
-| `Terr_rms`, `Terr_max` | RMS and maximum torque error against the torque reference | N·m |
-| `Tover` | Largest excess of torque over the reference | N·m |
-| `alpha_busy` | Fraction of updates with α < 0.999 | – |
-| `v_end` | Vehicle speed at the end of the run | km/h |
-| `t_130` | Time to reach 130 km/h (V2 only) | s |
-| `lam_max` | Peak wheel slip (V3 only) | – |
-| `v_rmse`, `v_max_err` | RMS and maximum speed tracking error (V1 only) | km/h |
+| `name`, `seed`, `div` | As above | – |
+| `scen` | `V1` urban driving, `V2` uphill overtaking, `V3` wet road | – |
+| `Tov` | Largest excess of the 1 ms filtered torque over the maximum torque reference of the preceding 20 ms (V1: trace sampled at 1 ms) | N·m |
+| `Ipk` | Peak current magnitude averaged over one PWM period | A |
+| `Terms` | RMS error between the 1 ms filtered torque and the torque reference | N·m |
+| `busy` | Updates with α < 1 | % |
+| `lam_pk` | Peak wheel slip | % |
+| `v_rmse_kmh` | RMS vehicle-speed tracking error (V1 only) | km/h |
+| `t130` | Time from the full-torque demand at 0.5 s to 130 km/h (V2 only) | s |
+| `wall_s` | Wall-clock time of the run | s |
 
-`trace_<scenario>_<controller>.csv.gz`: `t` (s), `Te` (N·m), `id, iq` (A), `w` electrical speed (rad/s), `idr, iqr` references (A). V1 traces are sampled at 1 ms.
+## Development and design data (seeds 1–3)
 
-## Other files in `code/results/`
+| File | Content |
+|---|---|
+| `dev_tuning.csv` | Step runs used to tune the constrained MPC (`tag` = `mpc_<Np>_<lambda>`) and the ramp slopes of the scheduled ramp (`tag` = `ramp_<kA/s>`, run as a fixed ramp); columns as in `v8_steps.csv` |
+| `v8_tuning.json` | Chosen MPC horizon `Np` = 4 and weight `lam` = 1.0 (with criterion `J`), ramp slope per speed (kA/s) |
+| `design_study_v8.csv` | Design study of V_g and k_z at 8000 and 1500 r/min (`tag`: `VgA/B/C` = V_g 0.97/1.0/1.1 V_b; `KzA/B/C` = k_z 0.15/0.25/0.5 at 1500 r/min; `HKzA/B/C` = k_z 0.15/0.25/0.5 governed at 8000 r/min); columns `over`, `t90`, `ipk_avg`, `hold`, `div` as above |
+| `macros_extra.csv` | Single values quoted in the text (`macro`, `value`, `note` with unit and source). The note of `UvOne` still says the back-off is not used; since the re-run of the tightened governor it is |
 
-| File | Content | Produced by |
-|---|---|---|
-| `nstar.json`, `theory_check.json` | Tail index N* and numerical check of Lemma 1 and Theorem 1 | `theory/check_reduction.py` |
-| `robust_margin.json` | Measured prediction-update bounds against the margin of Theorem 2 | `theory/robust_margin.py` |
-| `design_sweep.csv` | Sweep of V_g and k_z on development seeds | `dev_design.py` |
-| `mpc_choice.json`, `dev_mpc.csv` | MPC horizon and weight chosen on development seeds | `dev_mpc.py` |
-| `tight_choice*.json` | Tightening margins of the robust governor | `dev_tight.py` |
-| `oinf_rows.json` | Number of O∞ rows per speed | `eval_v7.py` |
-| `sched_table.json` | Speed-scheduled ramp table | `dev_sched.py` |
-| `*_log.txt` | Console logs of the runs | – |
+## Aggregated tables
 
-Files named `event_*`, `lambda_sweep*`, `train_history.csv`, `weight_net.npz`, `paired_ai_vs_tuned.csv` and `fig_event_*` belong to earlier versions of the study (event-pulse method and the withdrawn neural-network weighting preprint) and are not used in the paper.
+| File | Content |
+|---|---|
+| `table4_v8_vs_v7.csv` | Table 4: mean over seeds of `over`, `t90`, `ipk_avg`, `Terr` (v8) next to the v7 manuscript values and the differences `d_*` |
+| `table5_v8_vs_v7.csv` | Table 5: mean `over`, `t90` (v8) next to v7 |
+| `table6_v8_vs_v7.csv` | Table 6 at the speeds of the manuscript table, v8 next to v7 (`div_v8` = divergent runs, `stall_v8` = mean stalled updates) |
+| `table6_v8_all_speeds.csv` | Table 6 for all five speeds |
+| `table7_v8_vs_v7.csv` | Table 7 with v7 values. Caution: in the `Tightened` row, V1 and V3 `Ipk` (131, 796 A) are seed-231 values; the manuscript and `regenerated/table7_v8.csv` use the mean over seeds (129, 795 A) |
+| `regenerated/` | Output of `code/make_tables_v8.py` (v8 values only, with run counts) |
 
-## `code/embedded/`
-
-`host_timing.json`: mean execution time on the host computer (ns). `code_size_m4.json`: code size for Cortex-M4F, clang 18, `-O2` (bytes). `vec_*.txt`: recorded test vectors. `oinf_<speed>.txt`: O∞ constraint rows exported for the C implementation.
+The v7 columns are the numbers of an earlier draft that used a two-update computation delay; they are kept only for comparison.

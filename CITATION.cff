@@ -5,6 +5,6 @@ authors:
   - family-names: Vo
     given-names: Thanh Ha
     affiliation: "University of Transport and Communications, Hanoi, Vietnam"
-version: "v7"
-date-released: "2026-11-01"
+version: "v8"
 license: MIT
+repository-code: "https://github.com/VothanhHa-lab/pmsm-regulator-governor"
