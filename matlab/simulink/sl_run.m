@@ -15,6 +15,8 @@ end
 sl_set_solver(mdl, SL);
 tic; so = sim(mdl); wall = toc;
 Te = so.get('Te_log'); idq = so.get('idq_log');
+if ndims(idq) == 3, idq = permute(idq, [3 1 2]); idq = idq(:, :); end   % To Workspace may log 2x1xN (fix reported from the R2026b run)
+Te = Te(:);
 n = numel(Te);
 out.t = (0:n-1)*SL.Ts/SL.nrec; out.Te = Te(:).'; out.id = idq(:, 1).'; out.iq = idq(:, 2).';
 out.alpha = so.get('alpha_log').'; out.vmag = so.get('vmag_log').';
