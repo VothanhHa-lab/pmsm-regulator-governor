@@ -1,10 +1,23 @@
 cff-version: 1.2.0
 message: "If you use this code or data, please cite the article."
-title: "Code and data for: Closed-Form Reference Governor for Discrete-Domain PMSM Current Regulators: Exact Loop Reduction and Recursive Feasibility in Field Weakening"
+title: "Code and data for: Reference Governor Based on Exact Loop Reduction for Discrete-Domain PMSM Current Regulators With One-Update Delay in Field Weakening"
 authors:
   - family-names: Vo
     given-names: Thanh Ha
     affiliation: "University of Transport and Communications, Hanoi, Vietnam"
-version: "v8"
+  - family-names: Vo
+    given-names: Quang Vinh
+    affiliation: "Faculty of Control and Automation, Electric Power University, Hanoi, Vietnam"
+  - family-names: Nguyen
+    given-names: Gia Minh Thao
+    affiliation: "Department of Mechanical, Electrical and Electronic Engineering, Shimane University, Japan"
+version: "V1.3.0"
+date-released: "2026-12-19"
 license: MIT
 repository-code: "https://github.com/VothanhHa-lab/pmsm-regulator-governor"
+keywords:
+  - reference governor
+  - PMSM
+  - field weakening
+  - current regulator
+  - computation delay
