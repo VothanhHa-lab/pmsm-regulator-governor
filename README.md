@@ -1,8 +1,8 @@
-# Closed-form reference governor for discrete-domain PMSM current regulators — code and data
+# Reference governor based on exact loop reduction for discrete-domain PMSM current regulators — code and data
 
 This repository accompanies the manuscript
 
-> T. H. Vo, Q. V. Vo and G. M. T. Nguyen, "Closed-Form Reference Governor for Discrete-Domain PMSM Current Regulators: Exact Loop Reduction and Recursive Feasibility in Field Weakening," submitted to *IEEE Access*.
+> T. H. Vo, Q. V. Vo and G. M. T. Nguyen, "Reference Governor Based on Exact Loop Reduction for Discrete-Domain PMSM Current Regulators With One-Update Delay in Field Weakening," submitted to *IEEE Access*.
 
 All results are from simulation. No hardware-in-the-loop, processor-in-the-loop or bench test has been carried out.
 

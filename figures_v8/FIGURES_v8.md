@@ -28,3 +28,9 @@ Remark: at 1500 r/min eight DCVR-based methods give the same point (1.36 ms, 0.9
 Place: Section IV-E, with Table 7.
 Caption: Vehicle scenarios for seed 231 (3 kHz). (a) Vehicle speed and (d) current magnitude (100 ms moving average) in the urban scenario V1; (b), (c) torque, 1 ms centred moving average, and (e), (f) current magnitude averaged over one PWM period, in the uphill (V2) and wet-road (V3) scenarios around the full-torque demand at 0.5 s. Grey: reference; dotted: 800 A.
 Remark: in V1 the governor never acts and all four traces coincide. At the full-torque demand DCVR overshoots to 343 N m in V2 and 672 N m in V3 (1 ms average), with period-averaged current peaks of 1011 A and 1268 A; the governor keeps 784 A and 796 A, and the constrained MPC 810 A and 799 A. The speed-scheduled ramp, tuned on torque steps at constant speed, reaches 945 A in V3. Driver, tyre and traction-control models are assumptions of the rebuild.
+
+## Fig. F `fig_param_overshoot` (two-column, manuscript v19 Fig. 9)
+Script: `code/plot_param_overshoot.py` (reads `results/v8/v8_steps.csv` tags T4 and T6 and `results/v8/table6_v8_all_speeds.csv`; no new simulation). Data: `results/v8/param_overshoot_data.csv`.
+Place: Section IV-I (parameter error), after Table 7.
+Caption: Torque overshoot of the main step against parameter error at 3 kHz, (a)-(c) 6000 r/min and (d)-(f) 8000 r/min, mean of seeds 231-240, log scale. Deviation 0 is the nominal step; inductance cases change L_d and L_q together. Open markers: mean steady torque error above 10 %.
+Remark: R_s +50 % changes little (governor 2.4 N m). At 6000 r/min the governor rises to 5.1 and 7.5 N m with both inductances 20 % and 30 % low, and to 32.6 N m with psi_f +5 % (Assumption 2 violated). DCVR alone spans 2.0-52.3 N m over these cases. The O-inf governor's 2.1-2.2 N m at 8000 r/min with L low or psi_f high comes with steady torque errors of 59-64 %.

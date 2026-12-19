@@ -52,3 +52,12 @@
   - Vehicle: within 2e-4 of Proposed in every metric (V2 busy 0.02 %, V3 busy 0.11 %; old 1.94 %, 1.27 %).
 - Open: table7 Proposed V3_Ipk shows 795 A while seed 231 of v8_vehicle_final gives 796.07 A (new Tightened row shows 796). Check which source the Proposed row used.
 - Next: manuscript thread updates the Tightened text (no longer "conservative"; same as Proposed).
+
+## 2026-12-18 Fig. 9 (overshoot against parameter error), manuscript v19
+- Done: `code/plot_param_overshoot.py` draws Fig. 9 from archived v8 results (no new run); data in `results/v8/param_overshoot_data.csv`; figure in `figures_v8/fig_param_overshoot.{pdf,svg,png}`.
+- Check: the script reproduces the 80 plotted means exactly (max difference 0).
+
+## 2026-12-18 Figure redraw in a common style (manuscript v20)
+- Done: `code/make_traces_v20.py` (seed-231 traces, re-run of the v8 model; the original plotting scripts and traces were not archived) and `code/plot_figures_v20.py` (all result figures). Output in `figures_v20/`.
+- Check: re-run metrics equal the archived ones (steps, vehicle and design study), so the redrawn figures show the same runs.
+- Style: text black, legends and labels inside the axes; template colours of the manuscript kept.
